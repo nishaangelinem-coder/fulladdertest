@@ -1,0 +1,20 @@
+# Cadence tool artifacts
+xcelium.d/
+xrun.log
+*.shm/
+*.trn
+*.dsn
+dump.vcd
+*.key
+*.diag
+*.log
+
+# Genus artifacts
+genus.cmd*
+fv/
+*.svf
+*.enc
+
+# Python cache
+__pycache__/
+*.pyc
