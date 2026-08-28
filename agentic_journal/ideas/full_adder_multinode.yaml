@@ -1,0 +1,66 @@
+# The idea this repository already contains, written as a spec the pipeline
+# can consume. Edit it rather than the agents when you want a different paper.
+id: full_adder_multinode
+
+title_hint: >
+  Technology-node scaling of a standard-cell 1-bit full adder: an open,
+  reproducible RTL-to-synthesis flow with projected PPA across 180 nm to 18 nm
+
+field: VLSI design, EDA flows and digital circuit characterisation
+
+idea: >
+  A 1-bit full adder is described in SystemVerilog, verified exhaustively with a
+  self-checking testbench over all eight input vectors, and pushed through a
+  Cadence Xcelium simulation and Cadence Genus synthesis flow that is
+  parameterised over four CMOS technology nodes (180 nm, 90 nm, 45 nm and 18 nm).
+  Power, area and delay are collected per node and compared. The repository ships
+  the RTL, testbench, simulation scripts, synthesis TCL, SDC constraints and the
+  parsing/plotting code, so the whole comparison is reproducible by anyone who
+  holds the corresponding standard-cell libraries.
+
+contribution_claims:
+  - An end-to-end, openly published RTL-to-synthesis flow that is parameterised
+    over technology node, so a PPA comparison can be regenerated rather than
+    quoted from a table.
+  - A node-scaling characterisation of the full adder expressed as figures of
+    merit (power-delay product, energy-delay product, area-delay product and
+    least-squares scaling exponents) rather than raw per-node numbers.
+  - An explicit separation between values measured by an executed tool run and
+    values taken as literature-typical references, with the provenance of every
+    number stated in the paper.
+
+audience: >
+  Digital design and EDA practitioners who teach or benchmark standard-cell
+  flows, and researchers who need a reproducible baseline datapath cell when
+  reporting arithmetic-circuit results.
+
+known_related_work:
+  - Classical CMOS scaling theory (Dennard scaling and its breakdown) as the
+    frame for the observed exponents.
+  - Published full-adder topology comparisons (CMOS, transmission-gate, hybrid,
+    GDI) that report PPA at a single node.
+  - Reproducibility and artifact-evaluation practice in the EDA literature.
+
+constraints:
+  - The repository currently contains no committed Cadence tool reports. Unless
+    such reports are present, the paper must present every PPA number as a
+    projection or literature-typical reference value and must not describe them
+    as measurements produced by this study.
+  - Standard-cell libraries and PDKs are licensed and cannot be redistributed;
+    the reproducibility discussion must address what a reader needs to supply.
+  - Do not claim a novel adder topology. The cell is the textbook two-XOR /
+    majority-function implementation, and the contribution is the flow and the
+    characterisation methodology.
+
+# Which repository artifacts count as evidence.
+artifact_globs:
+  - rtl/*.sv
+  - tb/*.sv
+  - sim/*
+  - syn/*
+  - reports/*.md
+  - reports/*.png
+
+target_words: 6500
+latex_class: IEEEtran
+latex_options: journal

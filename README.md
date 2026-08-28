@@ -113,6 +113,27 @@ python3 parse_results.py
 
 ---
 
+## Agentic AI Manuscript Writer
+
+This repository also ships the multi-agent system that writes the journal paper
+about it: `agentic_journal/`. It harvests the RTL, scripts and PPA tables into an
+evidence registry, retrieves real references from OpenAlex, drafts the manuscript
+section by section, puts it through a three-reviewer adversarial loop, and emits
+a LaTeX submission package with an evidence traceability table.
+
+```bash
+python3 -m agentic_journal evidence                       # what the repo proves
+python3 -m agentic_journal run --idea agentic_journal/ideas/full_adder_multinode.yaml --offline
+python3 -m agentic_journal run --idea agentic_journal/ideas/full_adder_multinode.yaml
+```
+
+Every number in the generated manuscript is traceable to an evidence id, and
+values the repository has not actually measured are written as projections
+rather than results. Architecture, agent roster and limitations:
+[docs/AGENTIC_AI.md](docs/AGENTIC_AI.md).
+
+---
+
 ## Citation
 
 If you use this work in your research, please cite:

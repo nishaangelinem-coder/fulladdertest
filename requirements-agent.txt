@@ -1,0 +1,8 @@
+# Dependencies for agentic_journal (the manuscript writer).
+# Nothing here is needed for the RTL/simulation/synthesis flow.
+
+anthropic>=1.0.0    # live runs only; --offline needs none of this
+PyYAML>=6.0         # reading .yaml idea specs (.json specs need nothing)
+
+# Optional: only for running the generated make_figures.py
+# matplotlib>=3.7
