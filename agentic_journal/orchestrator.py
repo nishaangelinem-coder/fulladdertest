@@ -193,12 +193,12 @@ class Pipeline:
             self.log(f"  ✓ literature (cached): {len(self.pool)} references")
             return
         queries = [q["query"] for q in search_plan.get("queries", []) if q.get("query")]
-        self.log(f"  ▸ literature: running {len(queries)} OpenAlex queries")
+        self.pool = self._seed_pool()
         if self.cfg.offline:
             self.warnings.append("Offline mode: literature retrieval skipped.")
-            self.pool = ReferencePool()
         else:
-            self.pool, warnings = build_pool(
+            self.log(f"  ▸ literature: running {len(queries)} OpenAlex queries")
+            retrieved, warnings = build_pool(
                 queries,
                 per_query=self.cfg.literature_per_query,
                 mailto=self.cfg.contact_email,
@@ -206,6 +206,8 @@ class Pipeline:
                 log=self.log,
             )
             self.warnings.extend(warnings)
+            for ref in retrieved.refs:
+                self.pool.add(ref)
             self.pool.trim(self.cfg.max_references)
         if len(self.pool) < self.cfg.min_references:
             self.warnings.append(
@@ -215,6 +217,22 @@ class Pipeline:
         self.state.write_text("references.bib", self.pool.bibtex())
         self.state.mark_done("literature", f"{len(self.pool)} references")
         self.log(f"  ✓ literature: {len(self.pool)} references")
+
+    def _seed_pool(self) -> ReferencePool:
+        """Load a curated pool if one was supplied, so a blocked or rate-limited
+        OpenAlex degrades to fewer references rather than to none."""
+        path = self.cfg.seed_refs or self.idea.get("seed_references")
+        if not path:
+            return ReferencePool()
+        path = Path(path)
+        if not path.is_absolute():
+            path = self.cfg.repo_root / path
+        if not path.exists():
+            self.warnings.append(f"Seed reference pool not found: {path}")
+            return ReferencePool()
+        pool = ReferencePool.from_dict(json.loads(path.read_text()))
+        self.log(f"  ✓ seed references: {len(pool)} from {path}")
+        return pool
 
     # --------------------------------------------------------------- writing
     def _draft(self, outline: dict, context: dict) -> dict[str, str]:

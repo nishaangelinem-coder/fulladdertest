@@ -1,0 +1,54 @@
+{
+  "_comment": "SYNTHETIC fixture mirroring the OpenAlex /works response schema. The records are invented for parser tests and must never be used as bibliographic data.",
+  "meta": {"count": 4, "per_page": 4},
+  "results": [
+    {
+      "id": "https://openalex.org/W2000000001",
+      "doi": "https://doi.org/10.1109/TEST.2019.000001",
+      "title": "  Standard-cell   full adder characterisation across CMOS nodes  ",
+      "display_name": "Standard-cell full adder characterisation across CMOS nodes",
+      "publication_year": 2019,
+      "cited_by_count": 142,
+      "type": "article",
+      "authorships": [
+        {"author": {"display_name": "Ada Q. Ramanujan"}},
+        {"author": {"display_name": "Bo Lindqvist"}},
+        {"author": {}}
+      ],
+      "primary_location": {"source": {"display_name": "IEEE Transactions on Very Large Scale Integration Systems"}},
+      "abstract_inverted_index": {
+        "We": [0], "characterise": [1], "a": [2], "full": [3], "adder": [4], "across": [5], "four": [6], "nodes.": [7]
+      }
+    },
+    {
+      "id": "https://openalex.org/W2000000002",
+      "doi": null,
+      "title": "Energy-delay product limits of arithmetic primitives",
+      "publication_year": 2004,
+      "cited_by_count": 980,
+      "type": "proceedings-article",
+      "authorships": [],
+      "primary_location": null,
+      "abstract_inverted_index": null
+    },
+    {
+      "id": "https://openalex.org/W2000000003",
+      "title": null,
+      "display_name": null,
+      "publication_year": 2011,
+      "cited_by_count": 5,
+      "authorships": [{"author": {"display_name": "Cai Wen"}}]
+    },
+    {
+      "id": "https://openalex.org/W2000000004",
+      "doi": "https://doi.org/10.1016/J.TEST.2021.000004",
+      "display_name": "Reproducibility practice in EDA artifact evaluation",
+      "publication_year": null,
+      "cited_by_count": 0,
+      "type": null,
+      "authorships": [{"author": {"display_name": "Ada Q. Ramanujan"}}],
+      "primary_location": {"source": null},
+      "abstract_inverted_index": {"Artifact": [0], "evaluation": [1], "matters.": [2]}
+    }
+  ]
+}

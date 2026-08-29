@@ -161,6 +161,10 @@ python3 -m agentic_journal run \
     --idea agentic_journal/ideas/full_adder_multinode.yaml \
     --email you@example.org        # OpenAlex politeness pool
 
+# Start from a curated reference pool when OpenAlex is unreachable
+# (same JSON shape as artifacts/reference_pool.json):
+python3 -m agentic_journal run --idea ... --refs my_refs.json
+
 # Resume an interrupted run (default) or start over:
 python3 -m agentic_journal run --idea ... --fresh
 python3 -m agentic_journal status --idea-id full_adder_multinode
@@ -170,7 +174,8 @@ python3 -m agentic_journal new-idea ideas/my_study.yaml
 ```
 
 Useful flags: `--rounds` (revision budget), `--accept-score`, `--words`,
-`--model`, `--out`, `--repo`.
+`--model`, `--out`, `--repo`, `--refs`. An idea spec can also name its own pool
+with a `seed_references:` key.
 
 ## Cost and runtime
 
@@ -193,7 +198,8 @@ manuscript quality is actually made.
   current run reports `measured_metrics: false` and lists running the real flow
   as the top outstanding item.
 * It will not invent references. An unreachable OpenAlex leaves the pool empty
-  and the draft carries `[CITATION NEEDED]` markers.
+  and the draft carries `[CITATION NEEDED]` markers; supply `--refs` to start
+  from a curated pool instead.
 * It will not tell you the paper is ready. `run_summary.json` carries the
   reviewer scores, the integrity verdict, the deterministic validation report
   and the outstanding list — including "the peer-review simulation did not reach
@@ -210,7 +216,10 @@ record before submitting anything.
 python3 -m unittest discover -s tests -v
 ```
 
-23 tests, all offline: evidence provenance and derived arithmetic, the
+32 tests, all offline: evidence provenance and derived arithmetic, the
 deterministic validator (including the provenance-violation detector), LaTeX
-rendering, bibliography key handling, the review gate, and two end-to-end runs
-covering output completeness and resumability.
+rendering, OpenAlex response parsing against a recorded payload
+(`tests/fixtures/openalex_works.json`), bibliography key handling, the review
+gate, and three end-to-end runs covering output completeness, the seed-reference
+path and resumability. The same suite runs in CI
+(`.github/workflows/agentic-journal-tests.yml`).

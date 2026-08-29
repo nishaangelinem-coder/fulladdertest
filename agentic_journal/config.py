@@ -64,6 +64,11 @@ class Config:
     # Where the OpenAlex "mailto" politeness parameter comes from
     contact_email: str = ""
 
+    # A curated reference pool to start from (JSON, as written to
+    # artifacts/reference_pool.json). Used when OpenAlex is unreachable - a
+    # blocked network must never become a reason to invent citations.
+    seed_refs: Path | None = None
+
     @classmethod
     def from_env(cls, **overrides) -> "Config":
         cfg = cls(**overrides)
@@ -87,4 +92,5 @@ class Config:
         d = asdict(self)
         d["repo_root"] = str(self.repo_root)
         d["runs_dir"] = str(self.runs_dir)
+        d["seed_refs"] = str(self.seed_refs) if self.seed_refs else None
         return d

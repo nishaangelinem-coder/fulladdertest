@@ -9,6 +9,7 @@ the review gate and the end-to-end wiring.
 
 from __future__ import annotations
 
+import json
 import shutil
 import tempfile
 import unittest
@@ -18,7 +19,8 @@ from agentic_journal import evidence, manuscript
 from agentic_journal.cli import load_idea
 from agentic_journal.config import Config
 from agentic_journal.evidence import Evidence, EvidenceRegistry, MEASURED, MODELED
-from agentic_journal.literature import Reference, ReferencePool, _dedupe_keys
+from agentic_journal.literature import (Reference, ReferencePool, _dedupe_keys,
+                                        build_query_url, parse_works)
 from agentic_journal.orchestrator import Pipeline, score, _normalise_outline
 
 REPO = Path(__file__).resolve().parents[1]
@@ -158,6 +160,59 @@ class LiteratureTests(unittest.TestCase):
         self.assertIn("doi      = {10.1/x}", bib)
 
 
+class OpenAlexParsingTests(unittest.TestCase):
+    """The parser runs against a recorded payload, so it is covered even where
+    the network blocks api.openalex.org."""
+
+    @classmethod
+    def setUpClass(cls):
+        fixture = Path(__file__).parent / "fixtures" / "openalex_works.json"
+        cls.payload = json.loads(fixture.read_text())
+        cls.refs = parse_works(cls.payload, query="fixture query")
+
+    def test_records_without_a_title_are_dropped(self):
+        self.assertEqual(len(self.payload["results"]), 4)
+        self.assertEqual(len(self.refs), 3)
+
+    def test_title_whitespace_is_normalised(self):
+        self.assertEqual(self.refs[0].title,
+                         "Standard-cell full adder characterisation across CMOS nodes")
+
+    def test_abstract_is_reconstructed_in_word_order(self):
+        self.assertEqual(self.refs[0].abstract,
+                         "We characterise a full adder across four nodes.")
+
+    def test_fields_are_extracted(self):
+        ref = self.refs[0]
+        self.assertEqual(ref.key, "ramanujan2019standard")
+        self.assertEqual(ref.openalex_id, "W2000000001")
+        self.assertEqual(ref.cited_by_count, 142)
+        self.assertEqual(ref.authors, ["Ada Q. Ramanujan", "Bo Lindqvist"])  # empty dropped
+        self.assertIn("IEEE Transactions", ref.venue)
+
+    def test_missing_authors_venue_and_abstract_degrade_quietly(self):
+        ref = self.refs[1]
+        self.assertEqual(ref.key, "anon2004energy")
+        self.assertEqual(ref.authors, [])
+        self.assertEqual(ref.venue, "")
+        self.assertEqual(ref.abstract, "")
+        self.assertEqual(ref.doi, "")
+
+    def test_missing_year_yields_nd_key(self):
+        self.assertTrue(self.refs[2].key.startswith("ramanujannd"), self.refs[2].key)
+        self.assertIsNone(self.refs[2].year)
+
+    def test_proceedings_become_inproceedings_in_bibtex(self):
+        self.assertTrue(self.refs[1].bibtex().startswith("@inproceedings{"))
+
+    def test_query_url_carries_select_and_politeness(self):
+        url = build_query_url("adders", per_page=99, mailto="a@b.c", from_year=2015)
+        self.assertIn("per-page=50", url)          # clamped to the API maximum
+        self.assertIn("abstract_inverted_index", url)
+        self.assertIn("mailto=a%40b.c", url)
+        self.assertIn("from_publication_date%3A2015-01-01", url)
+
+
 class ReviewGateTests(unittest.TestCase):
     @staticmethod
     def _review(value, severity=None):
@@ -210,6 +265,23 @@ class EndToEndOfflineTests(unittest.TestCase):
         self.assertFalse(summary["measured_metrics"])
         self.assertIn("No measured metrics found", " ".join(summary["warnings"]))
         self.assertTrue(summary["outstanding"])
+
+    def test_seed_reference_pool_is_used_when_retrieval_is_unavailable(self):
+        """A blocked OpenAlex must degrade to a curated pool, never to invention."""
+        fixture = Path(__file__).parent / "fixtures" / "openalex_works.json"
+        seed = self.tmp / "seed.json"
+        seed.write_text(json.dumps(
+            ReferencePool(parse_works(json.loads(fixture.read_text()))).to_dict()))
+
+        idea = load_idea(REPO / "agentic_journal" / "ideas" / "full_adder_multinode.yaml")
+        cfg = Config.from_env(repo_root=REPO, runs_dir=self.tmp)
+        cfg.offline, cfg.verbose, cfg.max_revision_rounds = True, False, 1
+        cfg.seed_refs = seed
+
+        summary = Pipeline(cfg, idea, log=lambda *_: None).run()
+        self.assertEqual(summary["references"], 3)
+        bib = (Path(summary["output_dir"]) / "references.bib").read_text()
+        self.assertIn("@article{ramanujan2019standard,", bib)
 
     def test_run_is_resumable(self):
         idea = load_idea(REPO / "agentic_journal" / "ideas" / "full_adder_multinode.yaml")

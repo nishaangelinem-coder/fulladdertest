@@ -70,6 +70,9 @@ def _build_parser() -> argparse.ArgumentParser:
     run.add_argument("--words", type=int, default=None, help="target manuscript length")
     run.add_argument("--accept-score", type=float, default=None,
                      help="mean reviewer score required to stop revising (default 8.0)")
+    run.add_argument("--refs", type=Path, default=None,
+                     help="curated reference pool JSON to start from "
+                          "(same shape as artifacts/reference_pool.json)")
     run.add_argument("--email", default=None, help="contact email for the OpenAlex politeness pool")
     run.add_argument("--fresh", action="store_true", help="ignore cached stage artifacts")
     run.add_argument("--quiet", action="store_true")
@@ -137,6 +140,8 @@ def main(argv: list[str] | None = None) -> int:
         cfg.max_revision_rounds = args.rounds
     if args.accept_score is not None:
         cfg.accept_score = args.accept_score
+    if args.refs:
+        cfg.seed_refs = Path(args.refs).resolve()
     if args.email:
         cfg.contact_email = args.email
     if args.words:

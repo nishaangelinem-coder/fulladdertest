@@ -1,0 +1,42 @@
+name: agentic-journal tests
+
+on:
+  push:
+    paths:
+      - "agentic_journal/**"
+      - "tests/**"
+      - ".github/workflows/agentic-journal-tests.yml"
+  pull_request:
+    paths:
+      - "agentic_journal/**"
+      - "tests/**"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # The test suite runs entirely offline and needs no third-party packages;
+      # PyYAML is only for reading the .yaml idea specs.
+      - name: Install
+        run: python -m pip install --quiet PyYAML
+
+      - name: Byte-compile
+        run: python -m compileall -q agentic_journal tests
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Offline pipeline smoke test
+        run: |
+          python -m agentic_journal evidence > /dev/null
+          python -m agentic_journal run \
+            --idea agentic_journal/ideas/full_adder_multinode.yaml \
+            --offline --rounds 1 --out "$RUNNER_TEMP/runs"
+          test -f "$RUNNER_TEMP/runs/full_adder_multinode/output/manuscript.tex"

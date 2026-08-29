@@ -152,8 +152,8 @@ def _abstract(inverted: dict | None) -> str:
     return " ".join(w for _, w in positions)
 
 
-def search_openalex(query: str, *, per_page: int = 10, mailto: str = "",
-                    from_year: int | None = None, timeout: float = 25.0) -> list[Reference]:
+def build_query_url(query: str, *, per_page: int = 10, mailto: str = "",
+                    from_year: int | None = None) -> str:
     params = {
         "search": query,
         "per-page": str(max(1, min(per_page, 50))),
@@ -165,14 +165,17 @@ def search_openalex(query: str, *, per_page: int = 10, mailto: str = "",
         params["filter"] = f"from_publication_date:{from_year}-01-01"
     if mailto:
         params["mailto"] = mailto
-    url = f"{OPENALEX}?{urllib.parse.urlencode(params)}"
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
-                                               "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
+    return f"{OPENALEX}?{urllib.parse.urlencode(params)}"
 
+
+def parse_works(payload: dict, query: str = "") -> list[Reference]:
+    """Turn an OpenAlex ``/works`` response into references.
+
+    Split out from the HTTP call so the parsing - which is where the bugs live -
+    can be tested against a recorded payload without a network.
+    """
     out: list[Reference] = []
-    for work in payload.get("results", []):
+    for work in payload.get("results", []) or []:
         title = work.get("title") or work.get("display_name") or ""
         if not title:
             continue
@@ -183,7 +186,7 @@ def search_openalex(query: str, *, per_page: int = 10, mailto: str = "",
                    for a in (work.get("authorships") or [])]
         out.append(Reference(
             key=_slug_key(work, year, title),
-            title=title.strip(),
+            title=" ".join(title.split()),
             authors=[a for a in authors if a][:12],
             year=year,
             venue=source,
@@ -195,6 +198,16 @@ def search_openalex(query: str, *, per_page: int = 10, mailto: str = "",
             matched_query=query,
         ))
     return out
+
+
+def search_openalex(query: str, *, per_page: int = 10, mailto: str = "",
+                    from_year: int | None = None, timeout: float = 25.0) -> list[Reference]:
+    url = build_query_url(query, per_page=per_page, mailto=mailto, from_year=from_year)
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
+                                               "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    return parse_works(payload, query)
 
 
 def build_pool(queries: list[str], *, per_query: int = 10, mailto: str = "",
