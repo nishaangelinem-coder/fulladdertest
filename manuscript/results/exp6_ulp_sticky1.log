@@ -1,0 +1,10 @@
+# Experiment 6 - FP32 multiply-path ULP characterisation
+# configuration: sticky1  RNE, no sticky term at all
+# vectors drawn = 10000000 (Mersenne Twister, seed 20260905)
+# measured (finite, non-zero result) = 7500679 ; skipped (FTZ/overflow) = 2499321
+max_ulp            0.750000
+mean_ulp           0.281290
+stddev_ulp         0.188426
+exactly_rounded_% 87.4885
+fraction_gt_0.5ulp_% 12.5115
+worst_case_operands a=0xB5ED04AD b=0xCB0201B6

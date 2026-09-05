@@ -1,0 +1,5 @@
+# Experiment 7 - double rounding across the multiply and accumulate normalisers
+# vectors drawn = 10000000 ; skipped (out of range) = 0
+# reference: exact a*b + c in __float128, rounded once to FP32
+FUSED    max_ulp=0.500000 mean_ulp=0.209740 stddev=0.159544 exactly_rounded=100.0000% frac_gt_0.5ulp=0.0000% n=10000000
+UNFUSED  max_ulp=27404.156250 mean_ulp=0.287645 stddev=11.628205 exactly_rounded=90.2305% frac_gt_0.5ulp=9.7695% n=10000000

@@ -1,0 +1,25 @@
+# Experiment 2 - LUT6_2 black-cell exhaustive truth table
+# g_i p_i g_j p_j | g_o exp_g | p_o exp_p
+  0   0   0   0  |  0    0   |  0    0  ok
+  0   0   0   1  |  0    0   |  0    0  ok
+  0   0   1   0  |  0    0   |  0    0  ok
+  0   0   1   1  |  0    0   |  0    0  ok
+  0   1   0   0  |  0    0   |  0    0  ok
+  0   1   0   1  |  0    0   |  1    1  ok
+  0   1   1   0  |  1    1   |  0    0  ok
+  0   1   1   1  |  1    1   |  1    1  ok
+  1   0   0   0  |  1    1   |  0    0  ok
+  1   0   0   1  |  1    1   |  0    0  ok
+  1   0   1   0  |  1    1   |  0    0  ok
+  1   0   1   1  |  1    1   |  0    0  ok
+  1   1   0   0  |  1    1   |  0    0  ok
+  1   1   0   1  |  1    1   |  1    1  ok
+  1   1   1   0  |  1    1   |  0    0  ok
+  1   1   1   1  |  1    1   |  1    1  ok
+
+# Independently derived INIT      = 0xF8F8F8F8F8F8CC00
+# INIT claimed in manuscript      = 0xF8F8F8F8CC00CC00
+# Selected-bit mask (I5=1,I4=0 | I5=0,I4=0) = 0x0000FFFF0000FFFF
+# Functionally selected bits agree: YES
+# vectors=16 mismatches=0
+# VERDICT PASS

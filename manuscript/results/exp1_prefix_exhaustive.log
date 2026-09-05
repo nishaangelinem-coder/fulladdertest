@@ -1,0 +1,14 @@
+# Experiment 1 - exhaustive carry-propagate adder verification
+# simulator: Verilator 5.020; reference: integer a + b + cin
+# width vectors err_KS err_KS_LUT6 err_BK err_RCA
+2 32 0 0 0 0
+3 128 0 0 0 0
+4 512 0 0 0 0
+5 2048 0 0 0 0
+6 8192 0 0 0 0
+7 32768 0 0 0 0
+8 131072 0 0 0 0
+9 524288 0 0 0 0
+10 2097152 0 0 0 0
+11 8388608 0 0 0 0
+12 33554432 0 0 0 0

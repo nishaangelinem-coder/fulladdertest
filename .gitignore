@@ -18,3 +18,7 @@ fv/
 # Python cache
 __pycache__/
 *.pyc
+
+# Verilator / simulation build artefacts
+manuscript/sim/obj_*/
+manuscript/sim/exp7

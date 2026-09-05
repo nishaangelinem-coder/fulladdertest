@@ -1,0 +1,17 @@
+# Experiment 5 - measured pipeline efficiency of the systolic mesh
+# N=16  LMUL(L)=7  simulator: Verilator 5.020
+# eta_meas = K / cycles_meas ; Eq16 cycles = K + 2(N-1) + L
+# K cycles_meas cycles_eq16 eta_meas eta_eq16 residual_pp outputs_checked errors
+16 53 53 0.3019 0.3019 +0.0000 256 0
+24 61 61 0.3934 0.3934 +0.0000 384 0
+32 69 69 0.4638 0.4638 +0.0000 512 0
+48 85 85 0.5647 0.5647 +0.0000 768 0
+64 101 101 0.6337 0.6337 +0.0000 1024 0
+96 133 133 0.7218 0.7218 +0.0000 1536 0
+128 165 165 0.7758 0.7758 +0.0000 2048 0
+192 229 229 0.8384 0.8384 +0.0000 3072 0
+256 293 293 0.8737 0.8737 +0.0000 4096 0
+384 421 421 0.9121 0.9121 +0.0000 6144 0
+512 549 549 0.9326 0.9326 +0.0000 8192 0
+# TOTAL_OUTPUT_ERRORS 0
+# VERDICT PASS

@@ -1,0 +1,9 @@
+# Experiment 4 - exhaustive fp_exp_add verification
+# EW=8 BIAS=127 EMAX=254  (prefix adder width IW = EW+2 = 10)
+# reference: e_raw = e_a + e_b - BIAS (exact integer)
+#            overflow  <=> e_raw >  EMAX
+#            underflow <=> e_raw <= 0
+#            e_p = ovf ? EMAX+1 : unf ? 0 : e_raw
+# vectors=65536 mismatches=0
+# class coverage: overflow=8385 underflow=8256 in-range=48895
+# VERDICT PASS

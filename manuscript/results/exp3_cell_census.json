@@ -1,0 +1,54 @@
+[
+  {
+    "W": 5,
+    "stages": 3,
+    "ks_eq9": 11,
+    "ks_realised_formula": 8,
+    "ks_lut6_2_instances": 8,
+    "bk_lut6_2_instances": 5,
+    "ks_naive_lut_sites": 0,
+    "bk_naive_lut_sites": 0,
+    "rca_naive_lut_sites": 0,
+    "rca_carry_cells": 0,
+    "ks_naive_breakdown": {}
+  },
+  {
+    "W": 7,
+    "stages": 3,
+    "ks_eq9": 15,
+    "ks_realised_formula": 14,
+    "ks_lut6_2_instances": 14,
+    "bk_lut6_2_instances": 8,
+    "ks_naive_lut_sites": 0,
+    "bk_naive_lut_sites": 0,
+    "rca_naive_lut_sites": 0,
+    "rca_carry_cells": 0,
+    "ks_naive_breakdown": {}
+  },
+  {
+    "W": 8,
+    "stages": 3,
+    "ks_eq9": 17,
+    "ks_realised_formula": 17,
+    "ks_lut6_2_instances": 17,
+    "bk_lut6_2_instances": 11,
+    "ks_naive_lut_sites": 0,
+    "bk_naive_lut_sites": 0,
+    "rca_naive_lut_sites": 0,
+    "rca_carry_cells": 0,
+    "ks_naive_breakdown": {}
+  },
+  {
+    "W": 10,
+    "stages": 4,
+    "ks_eq9": 31,
+    "ks_realised_formula": 25,
+    "ks_lut6_2_instances": 25,
+    "bk_lut6_2_instances": 14,
+    "ks_naive_lut_sites": 0,
+    "bk_naive_lut_sites": 0,
+    "rca_naive_lut_sites": 0,
+    "rca_carry_cells": 0,
+    "ks_naive_breakdown": {}
+  }
+]
