@@ -39,3 +39,27 @@ Runtime is roughly 12 minutes, dominated by the width-12 exhaustive sweep.
     tb/                            testbenches and C++ harnesses
     scripts/                       census, manuscript fill, run_all
     results/                       logs and reports
+
+## The revised manuscript
+
+`Mixed_Precision_GEMM_UltraScalePlus_REVISED.docx` is a full restructure, not a
+patched draft. It is generated from `scripts/assemble.js` and the
+`scripts/content_*.js` modules, so every figure traces to `results/`.
+
+    node scripts/assemble.js
+
+Changes against the earlier draft:
+
+- IMRaD throughout; 8 sections, 19 tables, 19 numbered equations, three appendices.
+- Section 5 separates the two evidence bases — the Vivado flow and the
+  simulation/elaboration flow — and Section 5.4 registers every outstanding item
+  in one place instead of scattering them.
+- Section 6.1 is new: the exhaustive verification results.
+- Section 4.2 is rewritten around the corrected cell-count formula and the
+  widths the datapath actually instantiates.
+- Section 6.5.1 and Section 6.6 replace the double-rounding diagnosis with the
+  measurements that refute it.
+- Section 7.4 (threats to validity) is new and bounds each claim.
+- The placeholder reference and an unrelated CORDIC survey are removed; all 20
+  remaining references are cited; the speedup ratios against the undefined
+  in-house baseline are removed.
