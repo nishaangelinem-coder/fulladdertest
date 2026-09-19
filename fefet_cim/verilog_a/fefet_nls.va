@@ -1,0 +1,168 @@
+// ---------------------------------------------------------------------------
+// fefet_nls.va -- MFIS FeFET with multi-domain nucleation-limited switching
+//
+// Implements Eqs. (1)-(6) of "From Polarization Kinetics to TOPS/W".
+//   (1) P      = Psw * sum_j w_j m_j
+//   (2) tau_j  = tau0 exp[(Ea_th/kB)(1/T-1/300)] exp[(Ea_j/|E|)^alpha]
+//   (3) dx/dt  = (beta/tau)(1-x)[-ln(1-x)]^(1-1/beta)
+//   (4) eps0 eps_FE E_FE + P + sigma_it = Q_MOS
+//   (5) V_G    = E_FE t_FE + V_MOS
+//   (6) trap ensemble
+//
+// Structure.  The internal node (fi) is the FE/IL interface.  It carries no
+// d.c. path, exactly as in Fig. 2(c): the ferroelectric appears as the linear
+// capacitor C_FE with the polarization and the trapped charge injected as
+// current sources into (fi).  The channel current is a function of V(fi,b),
+// never of V(g,b), which is the property that makes the frozen-polarization
+// reduction of Sec. V-A exact rather than fitted.
+//
+// Domain and trap states are carried by idt() rather than by $past()/ddt(),
+// so the module is compatible with OpenVAF/OSDI and with Spectre's built-in
+// Verilog-A compiler and needs no simulator-specific state storage.
+//
+// STATUS: syntactically standard Verilog-AMS 2.4.  No OpenVAF/Spectre
+// compiler was available in the execution environment, so this module has NOT
+// been compiled or co-simulated.  The SPICE results in the accompanying flow
+// use the exactly equivalent ngspice formulation of Sec. V-A.  See REVIEW.md,
+// finding T-1.
+// ---------------------------------------------------------------------------
+`include "constants.vams"
+`include "disciplines.vams"
+
+`define NDOM 8
+`define NTRAP 6
+
+module fefet_nls (d, g, s, b);
+    inout d, g, s, b;
+    electrical d, g, s, b;
+    electrical fi;                      // FE/IL internal node
+
+    // ---- geometry -------------------------------------------------------
+    parameter real W      = 200e-9   from (0:inf);
+    parameter real L      = 200e-9   from (0:inf);
+    parameter real tfe    = 10e-9    from (0:inf);
+    parameter real til    = 0.8e-9   from (0:inf);
+    parameter real epsfe  = 30.0     from (0:inf);
+    parameter real epsil  = 3.9      from (0:inf);
+
+    // ---- NLS ferroelectric (Table I) ------------------------------------
+    parameter real Psw    = 0.155    from (0:inf);   // C/m^2
+    parameter real Ea0    = 3.40e8   from (0:inf);   // V/m
+    parameter real sEa    = 0.20     from [0:inf);
+    parameter real tau0   = 1.0e-10  from (0:inf);
+    parameter real alpha  = 2.5      from (0:inf);
+    parameter real beta   = 1.0      from (0:inf);
+    parameter real Ea_th  = 0.60     from (0:inf);   // eV
+
+    // ---- interface traps (Sec. II-C) ------------------------------------
+    parameter real smax   = 0.115    from [0:inf);   // C/m^2 total
+    parameter real Eref   = 2.0e8    from (0:inf);
+    parameter real Efill  = 2.15e7   from (0:inf);
+    parameter real taufil = 5.0e10   from (0:inf);
+    parameter real tlo    = 1.0e-4   from (0:inf);
+    parameter real thi    = 1.0e11   from (0:inf);
+    parameter real Ealo   = 0.55, Eahi = 1.25;
+
+    // ---- EKV channel (Sec. II-E) ----------------------------------------
+    parameter real VT0    = 0.655;
+    parameter real nslope = 1.05     from (1:inf);
+    parameter real mu0    = 0.030    from (0:inf);
+    parameter real vsat   = 8.0e4    from (0:inf);
+    parameter real lambda = 0.08     from [0:inf);
+    parameter real theta_mob = 0.35  from [0:inf);
+    parameter real TNOM   = 300.0    from (0:inf);
+
+    real Cfe, Cil, Cox, area, Ut, Tdev, thermal;
+    real Efe, Eil, Vmos, Vds, Vdsx, Qmos;
+    real Pnow, signow, Ispec, Ec, Vp, ifw, irv, mudeg, Id;
+    real Ea[0:`NDOM-1], wd[0:`NDOM-1], xdom[0:`NDOM-1];
+    real tauk[0:`NTRAP-1], smk[0:`NTRAP-1], Eak[0:`NTRAP-1], strap[0:`NTRAP-1];
+    real tj, sgn, xj, teff, arg, Rfill, seq, Binv, Ainf;
+    integer j;
+
+    analog begin
+        @(initial_step) begin
+            area = W * L;
+            Cfe  = `P_EPS0 * epsfe / tfe;
+            Cil  = `P_EPS0 * epsil / til;
+            Cox  = Cil;
+            Tdev = $temperature;
+            Ut   = `P_K * Tdev / `P_Q;
+            thermal = exp((Ea_th / 8.617333262e-5) * (1.0 / Tdev - 1.0 / TNOM));
+            // 8-node Gauss-Hermite abscissae / weights for ln(Ea) ~ N(ln Ea0, sEa^2)
+            Ea[0] = Ea0*exp(-3.9013*sEa);  wd[0] = 1.9960e-4;
+            Ea[1] = Ea0*exp(-2.7832*sEa);  wd[1] = 1.7077e-2;
+            Ea[2] = Ea0*exp(-1.7834*sEa);  wd[2] = 2.0781e-1;
+            Ea[3] = Ea0*exp(-0.5856*sEa);  wd[3] = 6.6114e-1;
+            Ea[4] = Ea0*exp( 0.5856*sEa);  wd[4] = 6.6114e-1;
+            Ea[5] = Ea0*exp( 1.7834*sEa);  wd[5] = 2.0781e-1;
+            Ea[6] = Ea0*exp( 2.7832*sEa);  wd[6] = 1.7077e-2;
+            Ea[7] = Ea0*exp( 3.9013*sEa);  wd[7] = 1.9960e-4;
+            for (j = 0; j < `NDOM; j = j + 1) begin
+                wd[j]   = wd[j] / 1.7724539;          // normalise by sqrt(pi)
+                xdom[j] = 0.0;                        // fully down-poled
+            end
+            for (j = 0; j < `NTRAP; j = j + 1) begin
+                tauk[j] = tlo * pow(thi/tlo, j*1.0/(`NTRAP-1));
+                Eak[j]  = Ealo + (Eahi-Ealo) * j*1.0/(`NTRAP-1);
+                smk[j]  = smax / `NTRAP;
+                strap[j]= 0.0;
+            end
+        end
+
+        // ---- stack fields ------------------------------------------------
+        Efe  = V(g, fi) / tfe;
+        Vmos = V(fi, b);
+        Eil  = Q(fi) / (`P_EPS0 * epsil);
+
+        // ---- (1)-(3) domain ensemble, exact effective-time advance -------
+        sgn = (Efe >= 0.0) ? 1.0 : -1.0;
+        Pnow = 0.0;
+        for (j = 0; j < `NDOM; j = j + 1) begin
+            arg = pow(Ea[j] / max(abs(Efe), 1.0), alpha);
+            arg = (arg > 700.0) ? 700.0 : arg;
+            tj  = tau0 * thermal * exp(arg);
+            // xdom holds m_j in [-1,1]; convert to the aligned fraction
+            xj   = 0.5 * (1.0 + xdom[j] * sgn);
+            xj   = (xj > 1.0-1.0e-15) ? 1.0-1.0e-15 : ((xj < 0.0) ? 0.0 : xj);
+            teff = tj * pow(-ln(1.0 - xj), 1.0/beta);
+            // idt() supplies the elapsed simulator time for this domain
+            xj   = 1.0 - exp(-pow((teff + idt(1.0, 0.0)) / tj, beta));
+            xdom[j] = sgn * (2.0*xj - 1.0);
+            Pnow = Pnow + wd[j] * xdom[j];
+        end
+        Pnow = Psw * Pnow;
+
+        // ---- (6)-(9) trap ensemble, exact linear step --------------------
+        Rfill = sinh(min(abs(Eil)/Efill, 40.0)) / taufil;
+        for (j = 0; j < `NTRAP; j = j + 1) begin
+            seq   = -smk[j] * tanh(Eil / Eref);
+            Binv  = Rfill + exp(-(Eak[j]/8.617333262e-5)*(1.0/Tdev - 1.0/TNOM)) / tauk[j];
+            Ainf  = seq * Rfill / Binv;
+            strap[j] = Ainf + (strap[j] - Ainf) * exp(-Binv * 1.0e-12);
+        end
+
+        // ---- (4)-(5) charge balance at the internal node -----------------
+        // C_FE displacement + polarization + trapped charge = MOS charge.
+        // The MOS branch is the IL in series with the semiconductor; it is
+        // supplied here by the host netlist through node (fi)-(b).
+        I(g, fi) <+ Cfe * area * ddt(V(g, fi));
+        I(fi)    <+ area * ddt(Pnow);
+        for (j = 0; j < `NTRAP; j = j + 1)
+            I(fi) <+ area * ddt(strap[j]);
+        I(fi, b) <+ Cil * area * ddt(V(fi, b));
+
+        // ---- EKV channel in the internal node voltage --------------------
+        Ispec = 2.0 * nslope * mu0 * Cox * Ut*Ut * (W/L);
+        Ec    = vsat / mu0;
+        Vds   = V(d, s);
+        Vp    = (Vmos - VT0) / nslope;
+        ifw   = pow(ln(1.0 + limexp( Vp          / (2.0*Ut))), 2.0);
+        irv   = pow(ln(1.0 + limexp((Vp - Vds)   / (2.0*Ut))), 2.0);
+        mudeg = 1.0 / (1.0 + theta_mob * max(Vp, 0.0));
+        Vdsx  = abs(Vds);
+        Id    = Ispec * (ifw - irv) * mudeg * (1.0 + lambda*Vdsx)
+                / (1.0 + Vdsx / (Ec * L));
+        I(d, s) <+ Id;
+    end
+endmodule

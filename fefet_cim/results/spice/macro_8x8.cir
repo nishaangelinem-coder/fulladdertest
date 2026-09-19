@@ -1,0 +1,1347 @@
+.title FeFET differential CIM macro
+.option gmin=1e-15 reltol=1e-6 abstol=1e-15 vntol=1e-9
+.subckt fecell_l bl sl wl dv=0
+.func sp(z) = {(z > 30) ? z : ln(1+exp(min(z,30)))}
+B1 bl sl I = {1.8161827805e-06*(pow(sp(((((7.4130374226e-01 + 9.7477884784e-01*(V(wl)-dv) + 7.9884842287e-01*9.5412399122e-02*sp(((V(wl)-dv)--1.9941127628e-02)/9.5412399122e-02) - 1.3804038031e+00*1.8632847650e-01*sp(((V(wl)-dv)-1.2659227661e-01)/1.8632847650e-01)) - 9.5462955468e-01)/1.0492927354e+00) - V(sl))/5.1703999573e-02),2) - pow(sp(((((7.4130374226e-01 + 9.7477884784e-01*(V(wl)-dv) + 7.9884842287e-01*9.5412399122e-02*sp(((V(wl)-dv)--1.9941127628e-02)/9.5412399122e-02) - 1.3804038031e+00*1.8632847650e-01*sp(((V(wl)-dv)-1.2659227661e-01)/1.8632847650e-01)) - 9.5462955468e-01)/1.0492927354e+00) - V(bl))/5.1703999573e-02),2))*(1/(1 + 3.500000e-01*max((((7.4130374226e-01 + 9.7477884784e-01*(V(wl)-dv) + 7.9884842287e-01*9.5412399122e-02*sp(((V(wl)-dv)--1.9941127628e-02)/9.5412399122e-02) - 1.3804038031e+00*1.8632847650e-01*sp(((V(wl)-dv)-1.2659227661e-01)/1.8632847650e-01)) - 9.5462955468e-01)/1.0492927354e+00),0)))*(1 + 8.000000e-02*abs(V(bl) - V(sl)))/(1 + abs(V(bl) - V(sl))/5.3333333333e-01)}
+.ends
+
+.subckt fecell_h bl sl wl dv=0
+.func sp(z) = {(z > 30) ? z : ln(1+exp(min(z,30)))}
+B1 bl sl I = {1.8161827805e-06*(pow(sp(((((-6.2785843513e-01 + 4.0688451353e-01*(V(wl)-dv) + 5.1601337417e-01*1.7931596622e-01*sp(((V(wl)-dv)-1.2396726014e+00)/1.7931596622e-01) - 5.0117342615e-01*6.8878485362e-02*sp(((V(wl)-dv)-2.5242046780e+00)/6.8878485362e-02)) - 9.5462955468e-01)/1.0492927354e+00) - V(sl))/5.1703999573e-02),2) - pow(sp(((((-6.2785843513e-01 + 4.0688451353e-01*(V(wl)-dv) + 5.1601337417e-01*1.7931596622e-01*sp(((V(wl)-dv)-1.2396726014e+00)/1.7931596622e-01) - 5.0117342615e-01*6.8878485362e-02*sp(((V(wl)-dv)-2.5242046780e+00)/6.8878485362e-02)) - 9.5462955468e-01)/1.0492927354e+00) - V(bl))/5.1703999573e-02),2))*(1/(1 + 3.500000e-01*max((((-6.2785843513e-01 + 4.0688451353e-01*(V(wl)-dv) + 5.1601337417e-01*1.7931596622e-01*sp(((V(wl)-dv)-1.2396726014e+00)/1.7931596622e-01) - 5.0117342615e-01*6.8878485362e-02*sp(((V(wl)-dv)-2.5242046780e+00)/6.8878485362e-02)) - 9.5462955468e-01)/1.0492927354e+00),0)))*(1 + 8.000000e-02*abs(V(bl) - V(sl)))/(1 + abs(V(bl) - V(sl))/5.3333333333e-01)}
+.ends
+
+Vwl0 wl0 0 DC 0
+Vwl1 wl1 0 DC 0
+Vwl2 wl2 0 DC 0
+Vwl3 wl3 0 DC 0
+Vwl4 wl4 0 DC 0
+Vwl5 wl5 0 DC 0
+Vwl6 wl6 0 DC 0
+Vwl7 wl7 0 DC 0
+Vblp0 blhp0 0 DC 0.3
+Rblp0_0 blhp0 blp0_0 1
+Vbln0 blhn0 0 DC 0.3
+Rbln0_0 blhn0 bln0_0 1
+Rsl0_ret 0 sl0_0 2
+Cp0_0 blp0_0 0 2e-15
+Rp0_0 blp0_0 blp0_1 1
+Cn0_0 bln0_0 0 2e-15
+Rn0_0 bln0_0 bln0_1 1
+Csl0_0 sl0_0 0 2e-16
+Rsl0_0 sl0_0 sl0_1 1
+Cp0_1 blp0_1 0 2e-15
+Rp0_1 blp0_1 blp0_2 1
+Cn0_1 bln0_1 0 2e-15
+Rn0_1 bln0_1 bln0_2 1
+Csl0_1 sl0_1 0 2e-16
+Rsl0_1 sl0_1 sl0_2 1
+Cp0_2 blp0_2 0 2e-15
+Rp0_2 blp0_2 blp0_3 1
+Cn0_2 bln0_2 0 2e-15
+Rn0_2 bln0_2 bln0_3 1
+Csl0_2 sl0_2 0 2e-16
+Rsl0_2 sl0_2 sl0_3 1
+Cp0_3 blp0_3 0 2e-15
+Rp0_3 blp0_3 blp0_4 1
+Cn0_3 bln0_3 0 2e-15
+Rn0_3 bln0_3 bln0_4 1
+Csl0_3 sl0_3 0 2e-16
+Rsl0_3 sl0_3 sl0_4 1
+Cp0_4 blp0_4 0 2e-15
+Rp0_4 blp0_4 blp0_5 1
+Cn0_4 bln0_4 0 2e-15
+Rn0_4 bln0_4 bln0_5 1
+Csl0_4 sl0_4 0 2e-16
+Rsl0_4 sl0_4 sl0_5 1
+Cp0_5 blp0_5 0 2e-15
+Rp0_5 blp0_5 blp0_6 1
+Cn0_5 bln0_5 0 2e-15
+Rn0_5 bln0_5 bln0_6 1
+Csl0_5 sl0_5 0 2e-16
+Rsl0_5 sl0_5 sl0_6 1
+Cp0_6 blp0_6 0 2e-15
+Rp0_6 blp0_6 blp0_7 1
+Cn0_6 bln0_6 0 2e-15
+Rn0_6 bln0_6 bln0_7 1
+Csl0_6 sl0_6 0 2e-16
+Rsl0_6 sl0_6 sl0_7 1
+Cp0_7 blp0_7 0 2e-15
+Cn0_7 bln0_7 0 2e-15
+Csl0_7 sl0_7 0 2e-16
+Vblp1 blhp1 0 DC 0.3
+Rblp1_0 blhp1 blp1_0 1
+Vbln1 blhn1 0 DC 0.3
+Rbln1_0 blhn1 bln1_0 1
+Rsl1_ret 0 sl1_0 2
+Cp1_0 blp1_0 0 2e-15
+Rp1_0 blp1_0 blp1_1 1
+Cn1_0 bln1_0 0 2e-15
+Rn1_0 bln1_0 bln1_1 1
+Csl1_0 sl1_0 0 2e-16
+Rsl1_0 sl1_0 sl1_1 1
+Cp1_1 blp1_1 0 2e-15
+Rp1_1 blp1_1 blp1_2 1
+Cn1_1 bln1_1 0 2e-15
+Rn1_1 bln1_1 bln1_2 1
+Csl1_1 sl1_1 0 2e-16
+Rsl1_1 sl1_1 sl1_2 1
+Cp1_2 blp1_2 0 2e-15
+Rp1_2 blp1_2 blp1_3 1
+Cn1_2 bln1_2 0 2e-15
+Rn1_2 bln1_2 bln1_3 1
+Csl1_2 sl1_2 0 2e-16
+Rsl1_2 sl1_2 sl1_3 1
+Cp1_3 blp1_3 0 2e-15
+Rp1_3 blp1_3 blp1_4 1
+Cn1_3 bln1_3 0 2e-15
+Rn1_3 bln1_3 bln1_4 1
+Csl1_3 sl1_3 0 2e-16
+Rsl1_3 sl1_3 sl1_4 1
+Cp1_4 blp1_4 0 2e-15
+Rp1_4 blp1_4 blp1_5 1
+Cn1_4 bln1_4 0 2e-15
+Rn1_4 bln1_4 bln1_5 1
+Csl1_4 sl1_4 0 2e-16
+Rsl1_4 sl1_4 sl1_5 1
+Cp1_5 blp1_5 0 2e-15
+Rp1_5 blp1_5 blp1_6 1
+Cn1_5 bln1_5 0 2e-15
+Rn1_5 bln1_5 bln1_6 1
+Csl1_5 sl1_5 0 2e-16
+Rsl1_5 sl1_5 sl1_6 1
+Cp1_6 blp1_6 0 2e-15
+Rp1_6 blp1_6 blp1_7 1
+Cn1_6 bln1_6 0 2e-15
+Rn1_6 bln1_6 bln1_7 1
+Csl1_6 sl1_6 0 2e-16
+Rsl1_6 sl1_6 sl1_7 1
+Cp1_7 blp1_7 0 2e-15
+Cn1_7 bln1_7 0 2e-15
+Csl1_7 sl1_7 0 2e-16
+Vblp2 blhp2 0 DC 0.3
+Rblp2_0 blhp2 blp2_0 1
+Vbln2 blhn2 0 DC 0.3
+Rbln2_0 blhn2 bln2_0 1
+Rsl2_ret 0 sl2_0 2
+Cp2_0 blp2_0 0 2e-15
+Rp2_0 blp2_0 blp2_1 1
+Cn2_0 bln2_0 0 2e-15
+Rn2_0 bln2_0 bln2_1 1
+Csl2_0 sl2_0 0 2e-16
+Rsl2_0 sl2_0 sl2_1 1
+Cp2_1 blp2_1 0 2e-15
+Rp2_1 blp2_1 blp2_2 1
+Cn2_1 bln2_1 0 2e-15
+Rn2_1 bln2_1 bln2_2 1
+Csl2_1 sl2_1 0 2e-16
+Rsl2_1 sl2_1 sl2_2 1
+Cp2_2 blp2_2 0 2e-15
+Rp2_2 blp2_2 blp2_3 1
+Cn2_2 bln2_2 0 2e-15
+Rn2_2 bln2_2 bln2_3 1
+Csl2_2 sl2_2 0 2e-16
+Rsl2_2 sl2_2 sl2_3 1
+Cp2_3 blp2_3 0 2e-15
+Rp2_3 blp2_3 blp2_4 1
+Cn2_3 bln2_3 0 2e-15
+Rn2_3 bln2_3 bln2_4 1
+Csl2_3 sl2_3 0 2e-16
+Rsl2_3 sl2_3 sl2_4 1
+Cp2_4 blp2_4 0 2e-15
+Rp2_4 blp2_4 blp2_5 1
+Cn2_4 bln2_4 0 2e-15
+Rn2_4 bln2_4 bln2_5 1
+Csl2_4 sl2_4 0 2e-16
+Rsl2_4 sl2_4 sl2_5 1
+Cp2_5 blp2_5 0 2e-15
+Rp2_5 blp2_5 blp2_6 1
+Cn2_5 bln2_5 0 2e-15
+Rn2_5 bln2_5 bln2_6 1
+Csl2_5 sl2_5 0 2e-16
+Rsl2_5 sl2_5 sl2_6 1
+Cp2_6 blp2_6 0 2e-15
+Rp2_6 blp2_6 blp2_7 1
+Cn2_6 bln2_6 0 2e-15
+Rn2_6 bln2_6 bln2_7 1
+Csl2_6 sl2_6 0 2e-16
+Rsl2_6 sl2_6 sl2_7 1
+Cp2_7 blp2_7 0 2e-15
+Cn2_7 bln2_7 0 2e-15
+Csl2_7 sl2_7 0 2e-16
+Vblp3 blhp3 0 DC 0.3
+Rblp3_0 blhp3 blp3_0 1
+Vbln3 blhn3 0 DC 0.3
+Rbln3_0 blhn3 bln3_0 1
+Rsl3_ret 0 sl3_0 2
+Cp3_0 blp3_0 0 2e-15
+Rp3_0 blp3_0 blp3_1 1
+Cn3_0 bln3_0 0 2e-15
+Rn3_0 bln3_0 bln3_1 1
+Csl3_0 sl3_0 0 2e-16
+Rsl3_0 sl3_0 sl3_1 1
+Cp3_1 blp3_1 0 2e-15
+Rp3_1 blp3_1 blp3_2 1
+Cn3_1 bln3_1 0 2e-15
+Rn3_1 bln3_1 bln3_2 1
+Csl3_1 sl3_1 0 2e-16
+Rsl3_1 sl3_1 sl3_2 1
+Cp3_2 blp3_2 0 2e-15
+Rp3_2 blp3_2 blp3_3 1
+Cn3_2 bln3_2 0 2e-15
+Rn3_2 bln3_2 bln3_3 1
+Csl3_2 sl3_2 0 2e-16
+Rsl3_2 sl3_2 sl3_3 1
+Cp3_3 blp3_3 0 2e-15
+Rp3_3 blp3_3 blp3_4 1
+Cn3_3 bln3_3 0 2e-15
+Rn3_3 bln3_3 bln3_4 1
+Csl3_3 sl3_3 0 2e-16
+Rsl3_3 sl3_3 sl3_4 1
+Cp3_4 blp3_4 0 2e-15
+Rp3_4 blp3_4 blp3_5 1
+Cn3_4 bln3_4 0 2e-15
+Rn3_4 bln3_4 bln3_5 1
+Csl3_4 sl3_4 0 2e-16
+Rsl3_4 sl3_4 sl3_5 1
+Cp3_5 blp3_5 0 2e-15
+Rp3_5 blp3_5 blp3_6 1
+Cn3_5 bln3_5 0 2e-15
+Rn3_5 bln3_5 bln3_6 1
+Csl3_5 sl3_5 0 2e-16
+Rsl3_5 sl3_5 sl3_6 1
+Cp3_6 blp3_6 0 2e-15
+Rp3_6 blp3_6 blp3_7 1
+Cn3_6 bln3_6 0 2e-15
+Rn3_6 bln3_6 bln3_7 1
+Csl3_6 sl3_6 0 2e-16
+Rsl3_6 sl3_6 sl3_7 1
+Cp3_7 blp3_7 0 2e-15
+Cn3_7 bln3_7 0 2e-15
+Csl3_7 sl3_7 0 2e-16
+Vblp4 blhp4 0 DC 0.3
+Rblp4_0 blhp4 blp4_0 1
+Vbln4 blhn4 0 DC 0.3
+Rbln4_0 blhn4 bln4_0 1
+Rsl4_ret 0 sl4_0 2
+Cp4_0 blp4_0 0 2e-15
+Rp4_0 blp4_0 blp4_1 1
+Cn4_0 bln4_0 0 2e-15
+Rn4_0 bln4_0 bln4_1 1
+Csl4_0 sl4_0 0 2e-16
+Rsl4_0 sl4_0 sl4_1 1
+Cp4_1 blp4_1 0 2e-15
+Rp4_1 blp4_1 blp4_2 1
+Cn4_1 bln4_1 0 2e-15
+Rn4_1 bln4_1 bln4_2 1
+Csl4_1 sl4_1 0 2e-16
+Rsl4_1 sl4_1 sl4_2 1
+Cp4_2 blp4_2 0 2e-15
+Rp4_2 blp4_2 blp4_3 1
+Cn4_2 bln4_2 0 2e-15
+Rn4_2 bln4_2 bln4_3 1
+Csl4_2 sl4_2 0 2e-16
+Rsl4_2 sl4_2 sl4_3 1
+Cp4_3 blp4_3 0 2e-15
+Rp4_3 blp4_3 blp4_4 1
+Cn4_3 bln4_3 0 2e-15
+Rn4_3 bln4_3 bln4_4 1
+Csl4_3 sl4_3 0 2e-16
+Rsl4_3 sl4_3 sl4_4 1
+Cp4_4 blp4_4 0 2e-15
+Rp4_4 blp4_4 blp4_5 1
+Cn4_4 bln4_4 0 2e-15
+Rn4_4 bln4_4 bln4_5 1
+Csl4_4 sl4_4 0 2e-16
+Rsl4_4 sl4_4 sl4_5 1
+Cp4_5 blp4_5 0 2e-15
+Rp4_5 blp4_5 blp4_6 1
+Cn4_5 bln4_5 0 2e-15
+Rn4_5 bln4_5 bln4_6 1
+Csl4_5 sl4_5 0 2e-16
+Rsl4_5 sl4_5 sl4_6 1
+Cp4_6 blp4_6 0 2e-15
+Rp4_6 blp4_6 blp4_7 1
+Cn4_6 bln4_6 0 2e-15
+Rn4_6 bln4_6 bln4_7 1
+Csl4_6 sl4_6 0 2e-16
+Rsl4_6 sl4_6 sl4_7 1
+Cp4_7 blp4_7 0 2e-15
+Cn4_7 bln4_7 0 2e-15
+Csl4_7 sl4_7 0 2e-16
+Vblp5 blhp5 0 DC 0.3
+Rblp5_0 blhp5 blp5_0 1
+Vbln5 blhn5 0 DC 0.3
+Rbln5_0 blhn5 bln5_0 1
+Rsl5_ret 0 sl5_0 2
+Cp5_0 blp5_0 0 2e-15
+Rp5_0 blp5_0 blp5_1 1
+Cn5_0 bln5_0 0 2e-15
+Rn5_0 bln5_0 bln5_1 1
+Csl5_0 sl5_0 0 2e-16
+Rsl5_0 sl5_0 sl5_1 1
+Cp5_1 blp5_1 0 2e-15
+Rp5_1 blp5_1 blp5_2 1
+Cn5_1 bln5_1 0 2e-15
+Rn5_1 bln5_1 bln5_2 1
+Csl5_1 sl5_1 0 2e-16
+Rsl5_1 sl5_1 sl5_2 1
+Cp5_2 blp5_2 0 2e-15
+Rp5_2 blp5_2 blp5_3 1
+Cn5_2 bln5_2 0 2e-15
+Rn5_2 bln5_2 bln5_3 1
+Csl5_2 sl5_2 0 2e-16
+Rsl5_2 sl5_2 sl5_3 1
+Cp5_3 blp5_3 0 2e-15
+Rp5_3 blp5_3 blp5_4 1
+Cn5_3 bln5_3 0 2e-15
+Rn5_3 bln5_3 bln5_4 1
+Csl5_3 sl5_3 0 2e-16
+Rsl5_3 sl5_3 sl5_4 1
+Cp5_4 blp5_4 0 2e-15
+Rp5_4 blp5_4 blp5_5 1
+Cn5_4 bln5_4 0 2e-15
+Rn5_4 bln5_4 bln5_5 1
+Csl5_4 sl5_4 0 2e-16
+Rsl5_4 sl5_4 sl5_5 1
+Cp5_5 blp5_5 0 2e-15
+Rp5_5 blp5_5 blp5_6 1
+Cn5_5 bln5_5 0 2e-15
+Rn5_5 bln5_5 bln5_6 1
+Csl5_5 sl5_5 0 2e-16
+Rsl5_5 sl5_5 sl5_6 1
+Cp5_6 blp5_6 0 2e-15
+Rp5_6 blp5_6 blp5_7 1
+Cn5_6 bln5_6 0 2e-15
+Rn5_6 bln5_6 bln5_7 1
+Csl5_6 sl5_6 0 2e-16
+Rsl5_6 sl5_6 sl5_7 1
+Cp5_7 blp5_7 0 2e-15
+Cn5_7 bln5_7 0 2e-15
+Csl5_7 sl5_7 0 2e-16
+Vblp6 blhp6 0 DC 0.3
+Rblp6_0 blhp6 blp6_0 1
+Vbln6 blhn6 0 DC 0.3
+Rbln6_0 blhn6 bln6_0 1
+Rsl6_ret 0 sl6_0 2
+Cp6_0 blp6_0 0 2e-15
+Rp6_0 blp6_0 blp6_1 1
+Cn6_0 bln6_0 0 2e-15
+Rn6_0 bln6_0 bln6_1 1
+Csl6_0 sl6_0 0 2e-16
+Rsl6_0 sl6_0 sl6_1 1
+Cp6_1 blp6_1 0 2e-15
+Rp6_1 blp6_1 blp6_2 1
+Cn6_1 bln6_1 0 2e-15
+Rn6_1 bln6_1 bln6_2 1
+Csl6_1 sl6_1 0 2e-16
+Rsl6_1 sl6_1 sl6_2 1
+Cp6_2 blp6_2 0 2e-15
+Rp6_2 blp6_2 blp6_3 1
+Cn6_2 bln6_2 0 2e-15
+Rn6_2 bln6_2 bln6_3 1
+Csl6_2 sl6_2 0 2e-16
+Rsl6_2 sl6_2 sl6_3 1
+Cp6_3 blp6_3 0 2e-15
+Rp6_3 blp6_3 blp6_4 1
+Cn6_3 bln6_3 0 2e-15
+Rn6_3 bln6_3 bln6_4 1
+Csl6_3 sl6_3 0 2e-16
+Rsl6_3 sl6_3 sl6_4 1
+Cp6_4 blp6_4 0 2e-15
+Rp6_4 blp6_4 blp6_5 1
+Cn6_4 bln6_4 0 2e-15
+Rn6_4 bln6_4 bln6_5 1
+Csl6_4 sl6_4 0 2e-16
+Rsl6_4 sl6_4 sl6_5 1
+Cp6_5 blp6_5 0 2e-15
+Rp6_5 blp6_5 blp6_6 1
+Cn6_5 bln6_5 0 2e-15
+Rn6_5 bln6_5 bln6_6 1
+Csl6_5 sl6_5 0 2e-16
+Rsl6_5 sl6_5 sl6_6 1
+Cp6_6 blp6_6 0 2e-15
+Rp6_6 blp6_6 blp6_7 1
+Cn6_6 bln6_6 0 2e-15
+Rn6_6 bln6_6 bln6_7 1
+Csl6_6 sl6_6 0 2e-16
+Rsl6_6 sl6_6 sl6_7 1
+Cp6_7 blp6_7 0 2e-15
+Cn6_7 bln6_7 0 2e-15
+Csl6_7 sl6_7 0 2e-16
+Vblp7 blhp7 0 DC 0.3
+Rblp7_0 blhp7 blp7_0 1
+Vbln7 blhn7 0 DC 0.3
+Rbln7_0 blhn7 bln7_0 1
+Rsl7_ret 0 sl7_0 2
+Cp7_0 blp7_0 0 2e-15
+Rp7_0 blp7_0 blp7_1 1
+Cn7_0 bln7_0 0 2e-15
+Rn7_0 bln7_0 bln7_1 1
+Csl7_0 sl7_0 0 2e-16
+Rsl7_0 sl7_0 sl7_1 1
+Cp7_1 blp7_1 0 2e-15
+Rp7_1 blp7_1 blp7_2 1
+Cn7_1 bln7_1 0 2e-15
+Rn7_1 bln7_1 bln7_2 1
+Csl7_1 sl7_1 0 2e-16
+Rsl7_1 sl7_1 sl7_2 1
+Cp7_2 blp7_2 0 2e-15
+Rp7_2 blp7_2 blp7_3 1
+Cn7_2 bln7_2 0 2e-15
+Rn7_2 bln7_2 bln7_3 1
+Csl7_2 sl7_2 0 2e-16
+Rsl7_2 sl7_2 sl7_3 1
+Cp7_3 blp7_3 0 2e-15
+Rp7_3 blp7_3 blp7_4 1
+Cn7_3 bln7_3 0 2e-15
+Rn7_3 bln7_3 bln7_4 1
+Csl7_3 sl7_3 0 2e-16
+Rsl7_3 sl7_3 sl7_4 1
+Cp7_4 blp7_4 0 2e-15
+Rp7_4 blp7_4 blp7_5 1
+Cn7_4 bln7_4 0 2e-15
+Rn7_4 bln7_4 bln7_5 1
+Csl7_4 sl7_4 0 2e-16
+Rsl7_4 sl7_4 sl7_5 1
+Cp7_5 blp7_5 0 2e-15
+Rp7_5 blp7_5 blp7_6 1
+Cn7_5 bln7_5 0 2e-15
+Rn7_5 bln7_5 bln7_6 1
+Csl7_5 sl7_5 0 2e-16
+Rsl7_5 sl7_5 sl7_6 1
+Cp7_6 blp7_6 0 2e-15
+Rp7_6 blp7_6 blp7_7 1
+Cn7_6 bln7_6 0 2e-15
+Rn7_6 bln7_6 bln7_7 1
+Csl7_6 sl7_6 0 2e-16
+Rsl7_6 sl7_6 sl7_7 1
+Cp7_7 blp7_7 0 2e-15
+Cn7_7 bln7_7 0 2e-15
+Csl7_7 sl7_7 0 2e-16
+Xp0_0 blp0_0 sl0_0 wl0 fecell_l dv=0
+Xn0_0 bln0_0 sl0_0 wl0 fecell_h dv=0
+Xp0_1 blp1_0 sl1_0 wl0 fecell_h dv=0
+Xn0_1 bln1_0 sl1_0 wl0 fecell_h dv=0
+Xp0_2 blp2_0 sl2_0 wl0 fecell_l dv=0
+Xn0_2 bln2_0 sl2_0 wl0 fecell_h dv=0
+Xp0_3 blp3_0 sl3_0 wl0 fecell_l dv=0
+Xn0_3 bln3_0 sl3_0 wl0 fecell_h dv=0
+Xp0_4 blp4_0 sl4_0 wl0 fecell_h dv=0
+Xn0_4 bln4_0 sl4_0 wl0 fecell_h dv=0
+Xp0_5 blp5_0 sl5_0 wl0 fecell_l dv=0
+Xn0_5 bln5_0 sl5_0 wl0 fecell_h dv=0
+Xp0_6 blp6_0 sl6_0 wl0 fecell_l dv=0
+Xn0_6 bln6_0 sl6_0 wl0 fecell_h dv=0
+Xp0_7 blp7_0 sl7_0 wl0 fecell_h dv=0
+Xn0_7 bln7_0 sl7_0 wl0 fecell_l dv=0
+Xp1_0 blp0_1 sl0_1 wl1 fecell_h dv=0
+Xn1_0 bln0_1 sl0_1 wl1 fecell_l dv=0
+Xp1_1 blp1_1 sl1_1 wl1 fecell_h dv=0
+Xn1_1 bln1_1 sl1_1 wl1 fecell_l dv=0
+Xp1_2 blp2_1 sl2_1 wl1 fecell_h dv=0
+Xn1_2 bln2_1 sl2_1 wl1 fecell_l dv=0
+Xp1_3 blp3_1 sl3_1 wl1 fecell_l dv=0
+Xn1_3 bln3_1 sl3_1 wl1 fecell_h dv=0
+Xp1_4 blp4_1 sl4_1 wl1 fecell_l dv=0
+Xn1_4 bln4_1 sl4_1 wl1 fecell_h dv=0
+Xp1_5 blp5_1 sl5_1 wl1 fecell_h dv=0
+Xn1_5 bln5_1 sl5_1 wl1 fecell_l dv=0
+Xp1_6 blp6_1 sl6_1 wl1 fecell_h dv=0
+Xn1_6 bln6_1 sl6_1 wl1 fecell_h dv=0
+Xp1_7 blp7_1 sl7_1 wl1 fecell_l dv=0
+Xn1_7 bln7_1 sl7_1 wl1 fecell_h dv=0
+Xp2_0 blp0_2 sl0_2 wl2 fecell_h dv=0
+Xn2_0 bln0_2 sl0_2 wl2 fecell_l dv=0
+Xp2_1 blp1_2 sl1_2 wl2 fecell_l dv=0
+Xn2_1 bln1_2 sl1_2 wl2 fecell_h dv=0
+Xp2_2 blp2_2 sl2_2 wl2 fecell_h dv=0
+Xn2_2 bln2_2 sl2_2 wl2 fecell_l dv=0
+Xp2_3 blp3_2 sl3_2 wl2 fecell_h dv=0
+Xn2_3 bln3_2 sl3_2 wl2 fecell_h dv=0
+Xp2_4 blp4_2 sl4_2 wl2 fecell_l dv=0
+Xn2_4 bln4_2 sl4_2 wl2 fecell_h dv=0
+Xp2_5 blp5_2 sl5_2 wl2 fecell_h dv=0
+Xn2_5 bln5_2 sl5_2 wl2 fecell_l dv=0
+Xp2_6 blp6_2 sl6_2 wl2 fecell_h dv=0
+Xn2_6 bln6_2 sl6_2 wl2 fecell_h dv=0
+Xp2_7 blp7_2 sl7_2 wl2 fecell_h dv=0
+Xn2_7 bln7_2 sl7_2 wl2 fecell_l dv=0
+Xp3_0 blp0_3 sl0_3 wl3 fecell_l dv=0
+Xn3_0 bln0_3 sl0_3 wl3 fecell_h dv=0
+Xp3_1 blp1_3 sl1_3 wl3 fecell_h dv=0
+Xn3_1 bln1_3 sl1_3 wl3 fecell_l dv=0
+Xp3_2 blp2_3 sl2_3 wl3 fecell_l dv=0
+Xn3_2 bln2_3 sl2_3 wl3 fecell_h dv=0
+Xp3_3 blp3_3 sl3_3 wl3 fecell_h dv=0
+Xn3_3 bln3_3 sl3_3 wl3 fecell_h dv=0
+Xp3_4 blp4_3 sl4_3 wl3 fecell_h dv=0
+Xn3_4 bln4_3 sl4_3 wl3 fecell_h dv=0
+Xp3_5 blp5_3 sl5_3 wl3 fecell_h dv=0
+Xn3_5 bln5_3 sl5_3 wl3 fecell_h dv=0
+Xp3_6 blp6_3 sl6_3 wl3 fecell_h dv=0
+Xn3_6 bln6_3 sl6_3 wl3 fecell_h dv=0
+Xp3_7 blp7_3 sl7_3 wl3 fecell_h dv=0
+Xn3_7 bln7_3 sl7_3 wl3 fecell_h dv=0
+Xp4_0 blp0_4 sl0_4 wl4 fecell_h dv=0
+Xn4_0 bln0_4 sl0_4 wl4 fecell_h dv=0
+Xp4_1 blp1_4 sl1_4 wl4 fecell_l dv=0
+Xn4_1 bln1_4 sl1_4 wl4 fecell_h dv=0
+Xp4_2 blp2_4 sl2_4 wl4 fecell_l dv=0
+Xn4_2 bln2_4 sl2_4 wl4 fecell_h dv=0
+Xp4_3 blp3_4 sl3_4 wl4 fecell_l dv=0
+Xn4_3 bln3_4 sl3_4 wl4 fecell_h dv=0
+Xp4_4 blp4_4 sl4_4 wl4 fecell_l dv=0
+Xn4_4 bln4_4 sl4_4 wl4 fecell_h dv=0
+Xp4_5 blp5_4 sl5_4 wl4 fecell_h dv=0
+Xn4_5 bln5_4 sl5_4 wl4 fecell_h dv=0
+Xp4_6 blp6_4 sl6_4 wl4 fecell_h dv=0
+Xn4_6 bln6_4 sl6_4 wl4 fecell_h dv=0
+Xp4_7 blp7_4 sl7_4 wl4 fecell_l dv=0
+Xn4_7 bln7_4 sl7_4 wl4 fecell_h dv=0
+Xp5_0 blp0_5 sl0_5 wl5 fecell_h dv=0
+Xn5_0 bln0_5 sl0_5 wl5 fecell_h dv=0
+Xp5_1 blp1_5 sl1_5 wl5 fecell_h dv=0
+Xn5_1 bln1_5 sl1_5 wl5 fecell_l dv=0
+Xp5_2 blp2_5 sl2_5 wl5 fecell_l dv=0
+Xn5_2 bln2_5 sl2_5 wl5 fecell_h dv=0
+Xp5_3 blp3_5 sl3_5 wl5 fecell_h dv=0
+Xn5_3 bln3_5 sl3_5 wl5 fecell_l dv=0
+Xp5_4 blp4_5 sl4_5 wl5 fecell_l dv=0
+Xn5_4 bln4_5 sl4_5 wl5 fecell_h dv=0
+Xp5_5 blp5_5 sl5_5 wl5 fecell_h dv=0
+Xn5_5 bln5_5 sl5_5 wl5 fecell_h dv=0
+Xp5_6 blp6_5 sl6_5 wl5 fecell_h dv=0
+Xn5_6 bln6_5 sl6_5 wl5 fecell_l dv=0
+Xp5_7 blp7_5 sl7_5 wl5 fecell_h dv=0
+Xn5_7 bln7_5 sl7_5 wl5 fecell_l dv=0
+Xp6_0 blp0_6 sl0_6 wl6 fecell_h dv=0
+Xn6_0 bln0_6 sl0_6 wl6 fecell_h dv=0
+Xp6_1 blp1_6 sl1_6 wl6 fecell_h dv=0
+Xn6_1 bln1_6 sl1_6 wl6 fecell_l dv=0
+Xp6_2 blp2_6 sl2_6 wl6 fecell_h dv=0
+Xn6_2 bln2_6 sl2_6 wl6 fecell_l dv=0
+Xp6_3 blp3_6 sl3_6 wl6 fecell_h dv=0
+Xn6_3 bln3_6 sl3_6 wl6 fecell_h dv=0
+Xp6_4 blp4_6 sl4_6 wl6 fecell_l dv=0
+Xn6_4 bln4_6 sl4_6 wl6 fecell_h dv=0
+Xp6_5 blp5_6 sl5_6 wl6 fecell_h dv=0
+Xn6_5 bln5_6 sl5_6 wl6 fecell_h dv=0
+Xp6_6 blp6_6 sl6_6 wl6 fecell_l dv=0
+Xn6_6 bln6_6 sl6_6 wl6 fecell_h dv=0
+Xp6_7 blp7_6 sl7_6 wl6 fecell_l dv=0
+Xn6_7 bln7_6 sl7_6 wl6 fecell_h dv=0
+Xp7_0 blp0_7 sl0_7 wl7 fecell_l dv=0
+Xn7_0 bln0_7 sl0_7 wl7 fecell_h dv=0
+Xp7_1 blp1_7 sl1_7 wl7 fecell_h dv=0
+Xn7_1 bln1_7 sl1_7 wl7 fecell_h dv=0
+Xp7_2 blp2_7 sl2_7 wl7 fecell_h dv=0
+Xn7_2 bln2_7 sl2_7 wl7 fecell_h dv=0
+Xp7_3 blp3_7 sl3_7 wl7 fecell_h dv=0
+Xn7_3 bln3_7 sl3_7 wl7 fecell_h dv=0
+Xp7_4 blp4_7 sl4_7 wl7 fecell_h dv=0
+Xn7_4 bln4_7 sl4_7 wl7 fecell_l dv=0
+Xp7_5 blp5_7 sl5_7 wl7 fecell_h dv=0
+Xn7_5 bln5_7 sl5_7 wl7 fecell_h dv=0
+Xp7_6 blp6_7 sl6_7 wl7 fecell_h dv=0
+Xn7_6 bln6_7 sl6_7 wl7 fecell_h dv=0
+Xp7_7 blp7_7 sl7_7 wl7 fecell_h dv=0
+Xn7_7 bln7_7 sl7_7 wl7 fecell_l dv=0
+.control
+set noaskquit
+set nobreak
+set filetype=ascii
+alter Vwl0 dc = 0.45
+alter Vwl1 dc = 0
+alter Vwl2 dc = 0
+alter Vwl3 dc = 0
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0.45
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 0 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 0 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 0 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 0 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 0 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 0 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 0 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 0 7
+print d7
+alter Vwl0 dc = 0.45
+alter Vwl1 dc = 0
+alter Vwl2 dc = 0
+alter Vwl3 dc = 0
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0.45
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 1 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 1 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 1 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 1 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 1 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 1 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 1 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 1 7
+print d7
+alter Vwl0 dc = 0.45
+alter Vwl1 dc = 0
+alter Vwl2 dc = 0.45
+alter Vwl3 dc = 0.45
+alter Vwl4 dc = 0
+alter Vwl5 dc = 0.45
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0.45
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 2 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 2 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 2 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 2 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 2 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 2 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 2 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 2 7
+print d7
+alter Vwl0 dc = 0.45
+alter Vwl1 dc = 0.45
+alter Vwl2 dc = 0
+alter Vwl3 dc = 0.45
+alter Vwl4 dc = 0
+alter Vwl5 dc = 0
+alter Vwl6 dc = 0
+alter Vwl7 dc = 0.45
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 3 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 3 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 3 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 3 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 3 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 3 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 3 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 3 7
+print d7
+alter Vwl0 dc = 0.45
+alter Vwl1 dc = 0.45
+alter Vwl2 dc = 0.45
+alter Vwl3 dc = 0.45
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0.45
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 4 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 4 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 4 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 4 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 4 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 4 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 4 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 4 7
+print d7
+alter Vwl0 dc = 0
+alter Vwl1 dc = 0
+alter Vwl2 dc = 0.45
+alter Vwl3 dc = 0
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0
+alter Vwl6 dc = 0
+alter Vwl7 dc = 0
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 5 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 5 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 5 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 5 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 5 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 5 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 5 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 5 7
+print d7
+alter Vwl0 dc = 0
+alter Vwl1 dc = 0.45
+alter Vwl2 dc = 0
+alter Vwl3 dc = 0
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0.45
+alter Vwl6 dc = 0
+alter Vwl7 dc = 0.45
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 6 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 6 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 6 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 6 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 6 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 6 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 6 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 6 7
+print d7
+alter Vwl0 dc = 0
+alter Vwl1 dc = 0.45
+alter Vwl2 dc = 0
+alter Vwl3 dc = 0.45
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0.45
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 7 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 7 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 7 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 7 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 7 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 7 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 7 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 7 7
+print d7
+alter Vwl0 dc = 0.45
+alter Vwl1 dc = 0
+alter Vwl2 dc = 0
+alter Vwl3 dc = 0
+alter Vwl4 dc = 0
+alter Vwl5 dc = 0
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 8 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 8 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 8 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 8 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 8 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 8 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 8 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 8 7
+print d7
+alter Vwl0 dc = 0
+alter Vwl1 dc = 0.45
+alter Vwl2 dc = 0.45
+alter Vwl3 dc = 0
+alter Vwl4 dc = 0
+alter Vwl5 dc = 0.45
+alter Vwl6 dc = 0
+alter Vwl7 dc = 0
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 9 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 9 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 9 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 9 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 9 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 9 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 9 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 9 7
+print d7
+alter Vwl0 dc = 0
+alter Vwl1 dc = 0.45
+alter Vwl2 dc = 0
+alter Vwl3 dc = 0.45
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0.45
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 10 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 10 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 10 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 10 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 10 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 10 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 10 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 10 7
+print d7
+alter Vwl0 dc = 0
+alter Vwl1 dc = 0.45
+alter Vwl2 dc = 0.45
+alter Vwl3 dc = 0.45
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0.45
+alter Vwl6 dc = 0
+alter Vwl7 dc = 0
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 11 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 11 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 11 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 11 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 11 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 11 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 11 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 11 7
+print d7
+alter Vwl0 dc = 0.45
+alter Vwl1 dc = 0
+alter Vwl2 dc = 0.45
+alter Vwl3 dc = 0.45
+alter Vwl4 dc = 0
+alter Vwl5 dc = 0.45
+alter Vwl6 dc = 0
+alter Vwl7 dc = 0
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 12 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 12 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 12 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 12 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 12 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 12 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 12 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 12 7
+print d7
+alter Vwl0 dc = 0
+alter Vwl1 dc = 0.45
+alter Vwl2 dc = 0.45
+alter Vwl3 dc = 0.45
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0.45
+alter Vwl6 dc = 0
+alter Vwl7 dc = 0
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 13 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 13 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 13 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 13 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 13 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 13 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 13 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 13 7
+print d7
+alter Vwl0 dc = 0.45
+alter Vwl1 dc = 0
+alter Vwl2 dc = 0
+alter Vwl3 dc = 0
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0.45
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 14 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 14 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 14 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 14 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 14 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 14 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 14 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 14 7
+print d7
+alter Vwl0 dc = 0.45
+alter Vwl1 dc = 0
+alter Vwl2 dc = 0.45
+alter Vwl3 dc = 0.45
+alter Vwl4 dc = 0
+alter Vwl5 dc = 0
+alter Vwl6 dc = 0
+alter Vwl7 dc = 0.45
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 15 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 15 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 15 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 15 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 15 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 15 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 15 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 15 7
+print d7
+alter Vwl0 dc = 0
+alter Vwl1 dc = 0
+alter Vwl2 dc = 0.45
+alter Vwl3 dc = 0
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 16 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 16 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 16 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 16 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 16 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 16 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 16 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 16 7
+print d7
+alter Vwl0 dc = 0
+alter Vwl1 dc = 0.45
+alter Vwl2 dc = 0
+alter Vwl3 dc = 0.45
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0
+alter Vwl6 dc = 0
+alter Vwl7 dc = 0.45
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 17 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 17 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 17 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 17 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 17 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 17 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 17 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 17 7
+print d7
+alter Vwl0 dc = 0
+alter Vwl1 dc = 0.45
+alter Vwl2 dc = 0.45
+alter Vwl3 dc = 0
+alter Vwl4 dc = 0
+alter Vwl5 dc = 0.45
+alter Vwl6 dc = 0
+alter Vwl7 dc = 0.45
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 18 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 18 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 18 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 18 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 18 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 18 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 18 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 18 7
+print d7
+alter Vwl0 dc = 0.45
+alter Vwl1 dc = 0
+alter Vwl2 dc = 0.45
+alter Vwl3 dc = 0.45
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0.45
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0.45
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 19 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 19 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 19 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 19 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 19 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 19 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 19 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 19 7
+print d7
+alter Vwl0 dc = 0.45
+alter Vwl1 dc = 0
+alter Vwl2 dc = 0
+alter Vwl3 dc = 0.45
+alter Vwl4 dc = 0
+alter Vwl5 dc = 0
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0.45
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 20 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 20 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 20 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 20 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 20 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 20 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 20 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 20 7
+print d7
+alter Vwl0 dc = 0.45
+alter Vwl1 dc = 0.45
+alter Vwl2 dc = 0.45
+alter Vwl3 dc = 0
+alter Vwl4 dc = 0.45
+alter Vwl5 dc = 0
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0.45
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 21 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 21 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 21 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 21 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 21 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 21 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 21 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 21 7
+print d7
+alter Vwl0 dc = 0.45
+alter Vwl1 dc = 0
+alter Vwl2 dc = 0.45
+alter Vwl3 dc = 0.45
+alter Vwl4 dc = 0
+alter Vwl5 dc = 0.45
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0.45
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 22 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 22 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 22 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 22 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 22 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 22 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 22 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 22 7
+print d7
+alter Vwl0 dc = 0
+alter Vwl1 dc = 0.45
+alter Vwl2 dc = 0
+alter Vwl3 dc = 0
+alter Vwl4 dc = 0
+alter Vwl5 dc = 0
+alter Vwl6 dc = 0.45
+alter Vwl7 dc = 0
+op
+let d0 = i(Vblp0) - i(Vbln0)
+echo MACROW 23 0
+print d0
+let d1 = i(Vblp1) - i(Vbln1)
+echo MACROW 23 1
+print d1
+let d2 = i(Vblp2) - i(Vbln2)
+echo MACROW 23 2
+print d2
+let d3 = i(Vblp3) - i(Vbln3)
+echo MACROW 23 3
+print d3
+let d4 = i(Vblp4) - i(Vbln4)
+echo MACROW 23 4
+print d4
+let d5 = i(Vblp5) - i(Vbln5)
+echo MACROW 23 5
+print d5
+let d6 = i(Vblp6) - i(Vbln6)
+echo MACROW 23 6
+print d6
+let d7 = i(Vblp7) - i(Vbln7)
+echo MACROW 23 7
+print d7
+quit
+.endc
+.end
